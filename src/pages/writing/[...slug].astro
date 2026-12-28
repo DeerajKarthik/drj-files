@@ -10,9 +10,9 @@ export async function getStaticPaths() {
 }
 
 const { post, allPosts } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
 ---
 
-<PostLayout post={post} headings={headings} allPosts={allPosts}>
+<PostLayout post={post} allPosts={allPosts}>
   <Content components={mdxComponents} />
 </PostLayout>

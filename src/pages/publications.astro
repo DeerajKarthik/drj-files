@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import PaperRow from '../components/PaperRow.astro';
+import { footnote, publications } from '../data/publications';
+import { absoluteUrl } from '../utils/paths';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: publications.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'ScholarlyArticle',
+        name: p.title,
+        headline: p.title,
+        author: p.authors.map((a) => ({ '@type': 'Person', name: a.replace('*', '') })),
+        datePublished: String(p.year),
+        isPartOf: p.venue,
+        url: p.links[0]?.href ?? absoluteUrl(`/publications#${p.id}`),
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Papers"
+  description="Papers by S K Deeraj on machine unlearning, robustness and multilingual NLP, with PDFs, code and BibTeX."
+  image="/og/publications.png"
+  jsonLd={jsonLd}
+>
+  <PageHeading title="Papers">
+    <p class="tabs js-only" role="group" aria-label="How much detail">
+      <button type="button" class="link" data-set-depth="short" aria-pressed="true">Short</button>
+      <button type="button" class="link" data-set-depth="long" aria-pressed="false">Longer</button>
+    </p>
+  </PageHeading>
+  <ul class="rows rows--roomy" data-depth="short">{publications.map((paper) => <PaperRow paper={paper} />)}</ul>
+  <p class="quiet note">{footnote}</p>
+</BaseLayout>
+
+<script>
+  import '../scripts/copy';
+  import '../scripts/depth';
+</script>

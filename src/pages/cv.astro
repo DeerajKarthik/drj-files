@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { config } from '../config';
+import { publications } from '../data/publications';
+import { cv, type CvBlock } from '../data/cv';
+import { href } from '../utils/paths';
+
+const papers: CvBlock = {
+  title: 'Papers',
+  entries: publications.map((p) => ({
+    when: String(p.year),
+    title: p.title,
+    ...(p.links[0] && { href: p.links[0].href }),
+    note: p.status === 'Published' || p.status === 'Preprint' ? p.venue : `${p.venue}, ${p.status.toLowerCase()}`,
+  })),
+};
+const blocks = [...cv.slice(0, 2), papers, ...cv.slice(2)];
+---
+
+<BaseLayout title="CV" description="Curriculum vitae of S K Deeraj: research, experience, papers and projects." image="/og/cv.png">
+  <header class="page-heading">
+    <h1>{config.siteName}</h1>
+    <p class="quiet cv-contact">
+      <a class="link no-arrow" href={`mailto:${config.email}`}>{config.email}</a>
+      <a class="link no-arrow print-only" href="https://deeraj.me">deeraj.me</a>
+      <a class="link no-arrow print-only" href="https://github.com/DeerajKarthik">github.com/DeerajKarthik</a>
+      <a class="link no-arrow screen-only" href={href('/SK-Deeraj-CV.pdf')} data-astro-prefetch="false" data-astro-reload>PDF</a>
+    </p>
+  </header>
+
+  {
+    blocks.map((b) => (
+      <section class="cv-block">
+        <h2>{b.title}</h2>
+        <ul class="rows">
+          {b.entries.map((e) => (
+            <li class="row row--dated">
+              <p class="row-title">{e.href ? <a class="no-arrow" href={e.href}>{e.title}</a> : e.title}</p>
+              {e.when && <span class="quiet">{e.when}</span>}
+              {e.note && <p class="quiet row-note">{e.note}</p>}
+              {e.text && <p class="row-text">{e.text}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</BaseLayout>

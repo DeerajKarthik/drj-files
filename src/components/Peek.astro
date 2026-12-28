@@ -1,0 +1,14 @@
+---
+// A line drawing that appears in the margin while its row is hovered. Wide screens only, decorative.
+import Illustration from './Illustration.astro';
+import type { SectionKey } from '../config';
+import type { Motif } from '../utils/illustrations';
+
+interface Props {
+  motif?: Motif | undefined;
+  section?: SectionKey;
+  seed?: string;
+}
+---
+
+<span class="peek" aria-hidden="true"><Illustration {...Astro.props} /></span>

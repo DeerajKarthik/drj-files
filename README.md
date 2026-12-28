@@ -1,6 +1,33 @@
-# Deeraj's Notebook
+# deeraj.me
 
-An "aged paper" editorial writing site built with Astro 5, MDX, plain CSS, Shiki and KaTeX. Static output, no runtime services.
+The personal site of S K Deeraj: a front page, publications, CV, updates and a blog (Deeraj's Notebook). "Aged paper" look, built with Astro 5, MDX, plain CSS, Shiki and KaTeX. Static output, no runtime services.
+
+## Update it
+
+| To change | Edit |
+|---|---|
+| Add an update (home, /updates) | [src/data/updates.ts](src/data/updates.ts), one entry at the top |
+| Add or change a paper (/publications, home, CV) | [src/data/publications.ts](src/data/publications.ts) |
+| Experience, projects and the rest of the CV | [src/data/cv.ts](src/data/cv.ts) |
+| Intro | [src/pages/index.astro](src/pages/index.astro) |
+| Nav and social links | [src/config.ts](src/config.ts) |
+| The CV PDF | `npm run cv` after editing, then commit `public/SK-Deeraj-CV.pdf` (needs Chrome) |
+
+## Quiet features
+
+| What | Where |
+|---|---|
+| Light follows the real sun and moon over Surat | `src/scripts/light.ts` |
+| The greeting cycles through seven languages | `src/scripts/hello.ts` |
+| Papers: Short / Longer | `short` and `long` in `publications.ts`, `src/scripts/depth.ts` |
+| Keeps a reader's place, dims finished posts | `src/scripts/reading.ts` |
+| Select a line to copy it with a deep link | `src/scripts/quote.ts` |
+| Posts print with a margin to write in | print rules in `src/styles/site.css` |
+| What is remembered, "Forget me", the canary fact | `src/pages/small-print.astro`, `src/scripts/forget.ts` |
+
+Everything remembered lives in the reader's own browser. If you add analytics, change the wording on /small-print, because it says nothing is sent.
+
+This repository is public. Do not commit the title of a paper that is under double-blind review, not even in a comment.
 
 ## Run it
 
@@ -16,7 +43,7 @@ Node 20+.
 
 ## Configure
 
-Everything site-wide lives in [src/config.ts](src/config.ts): `siteName`, `tagline`, `author`, `defaultTheme` (`'paper' | 'night'`), `followSystemTheme`, `strip`, `nav`, `socials`, `email`, `analytics`.
+Everything site-wide lives in [src/config.ts](src/config.ts): `siteName`, `blogName`, `tagline`, `author`, `defaultTheme` (`'paper' | 'night'`), `followSystemTheme`, `nav`, `socials`, `email`, `analytics`.
 Body font: change `--font-body` in [src/styles/tokens.css](src/styles/tokens.css) to `var(--font-serif)` (Newsreader; also add `import '@fontsource-variable/newsreader/wght.css'` to base.css).
 
 Deployment URL and sub-path come from the environment (see `.env.example`):

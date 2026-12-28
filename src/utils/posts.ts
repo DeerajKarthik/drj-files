@@ -15,7 +15,6 @@ export async function getPosts(): Promise<Post[]> {
 export const postHref = (post: Post): string => href(`/writing/${post.id}`);
 export const postMinutes = (post: Post): number => readingTime(post.body);
 export const sectionTag = (post: Post): string => sections[post.data.section].tag;
-export const sectionLabel = (key: SectionKey): string => sections[key].label;
 
 /** Featured posts first, then the rest, each group newest first. */
 export function orderForGrid(posts: Post[]): Post[] {
@@ -24,15 +23,6 @@ export function orderForGrid(posts: Post[]): Post[] {
 
 export function postsInSection(posts: Post[], key: SectionKey): Post[] {
   return posts.filter((p) => p.data.section === key);
-}
-
-export function groupByYear(posts: Post[]): { year: number; posts: Post[] }[] {
-  const groups = new Map<number, Post[]>();
-  for (const post of posts) {
-    const year = post.data.pubDate.getUTCFullYear();
-    groups.set(year, [...(groups.get(year) ?? []), post]);
-  }
-  return [...groups.entries()].sort((a, b) => b[0] - a[0]).map(([year, list]) => ({ year, posts: list }));
 }
 
 export interface TagInfo {
@@ -59,27 +49,9 @@ export function postsWithTag(posts: Post[], slug: string): Post[] {
   return posts.filter((p) => p.data.tags.some((t) => slugify(t) === slug));
 }
 
-/** Up to `limit` other posts ranked by shared tags, then recency. */
-export function relatedPosts(posts: Post[], current: Post, limit = 3): Post[] {
-  const mine = new Set(current.data.tags.map(slugify));
-  return posts
-    .filter((p) => p.id !== current.id)
-    .map((p) => ({ post: p, score: p.data.tags.filter((t) => mine.has(slugify(t))).length }))
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf())
-    .slice(0, limit)
-    .map((x) => x.post);
-}
+const monthFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const formatMonth = (d: Date): string => monthFmt.format(d).replace('Sept', 'Sep');
 
-/** Previous / next within the post's section in chronological order. */
-export function sectionNeighbours(posts: Post[], current: Post): { prev?: Post; next?: Post; list: Post[] } {
-  const list = postsInSection(posts, current.data.section).sort(
-    (a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf(),
-  );
-  const i = list.findIndex((p) => p.id === current.id);
-  return { prev: list[i - 1], next: list[i + 1], list };
-}
-
-const dateFmt = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
-export const formatDate = (d: Date): string => dateFmt.format(d).toUpperCase();
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const formatDate = (d: Date): string => dateFmt.format(d);
 export const isoDate = (d: Date): string => d.toISOString().slice(0, 10);

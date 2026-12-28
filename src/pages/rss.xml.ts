@@ -7,8 +7,8 @@ import { getPosts } from '../utils/posts';
 export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: config.siteName,
-    description: config.description,
+    title: config.blogName,
+    description: config.blogDescription,
     site: context.site ?? 'http://localhost:4321',
     trailingSlash: false,
     items: posts.map((post) => ({

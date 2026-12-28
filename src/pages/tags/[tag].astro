@@ -17,7 +17,8 @@ const { tag, posts } = Astro.props;
 ---
 
 <BaseLayout title={`Tagged: ${tag}`} description={`Posts tagged ${tag}.`}>
-  <PageHeading eyebrow="Tag" title={tag} lede={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} tagged “${tag}”.`} />
-  <p class="back-link"><a class="link" href={href('/tags')}>← All tags</a></p>
+  <PageHeading title={tag}>
+    <nav class="tabs"><a class="link" href={href('/tags')}>All tags</a></nav>
+  </PageHeading>
   <PostList posts={posts} />
 </BaseLayout>

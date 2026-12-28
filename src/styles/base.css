@@ -109,12 +109,10 @@ a {
   display: flex;
   flex-direction: column;
   min-block-size: calc(100dvh - 2 * var(--frame-gap));
-  border: var(--bw-strong) solid var(--ink);
   background-color: var(--paper);
   background-image:
     repeating-linear-gradient(97deg, hsl(30 30% 20% / var(--fibre-opacity)) 0 1px, transparent 1px 5px),
     repeating-linear-gradient(8deg, hsl(30 30% 20% / var(--fibre-opacity)) 0 1px, transparent 1px 9px);
-  box-shadow: inset 0 0 80px var(--sheet-shadow);
   overflow-x: clip;
 }
 
@@ -139,7 +137,7 @@ a {
   background: radial-gradient(
     ellipse farthest-corner at 50% 45%,
     transparent 42%,
-    color-mix(in srgb, var(--vignette-edge) 70%, transparent) 100%
+    color-mix(in srgb, var(--vignette-edge) 34%, transparent) 100%
   );
   pointer-events: none;
 }
@@ -152,6 +150,53 @@ a {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
+}
+
+/* Window light: three soft panes on a slant, drifting very slowly. Moonlight at night. */
+.light {
+  /* --sun, --moon and --slant are set by scripts/light.ts from the real sky over Surat. */
+  --pane: var(--sun, hsl(46 90% 90% / 0.42));
+  position: fixed;
+  inset: var(--frame-gap);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.light::before {
+  content: '';
+  position: absolute;
+  inset: -20% -35%;
+  background: linear-gradient(
+    var(--slant, 112deg),
+    transparent 30%,
+    var(--pane) 35% 43%,
+    transparent 45.5% 47%,
+    var(--pane) 49.5% 57%,
+    transparent 59.5% 61%,
+    color-mix(in srgb, var(--pane) 60%, transparent) 63.5% 68%,
+    transparent 75%
+  );
+}
+
+:root[data-theme='night'] .light {
+  --pane: var(--moon, hsl(215 45% 75% / 0.055));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .light::before {
+    animation: drift 48s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateX(-9%);
+    }
+
+    to {
+      transform: translateX(11%);
+    }
+  }
 }
 
 /* ---------- Typographic primitives ---------- */
@@ -219,14 +264,15 @@ a {
 
 /* Inline links: underline, inverted block on hover. */
 .link,
-.prose a:not(.card-link, .heading-anchor) {
+.prose a:not(.heading-anchor) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.2em;
 }
 
 .link:hover,
-.prose a:not(.card-link, .heading-anchor):hover {
+.prose a:not(.heading-anchor):hover {
   background: var(--ink);
   color: var(--paper);
   text-decoration-color: transparent;
@@ -242,7 +288,7 @@ a {
 }
 
 /* External links carry an arrow. */
-a[href^='http']:not(.no-arrow, .card-link)::after,
+a[href^='http']:not(.no-arrow)::after,
 a[target='_blank']:not(.no-arrow)::after {
   content: '\00a0\2197';
   font-size: 0.85em;

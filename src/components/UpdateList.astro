@@ -1,0 +1,20 @@
+---
+import { href } from '../utils/paths';
+import { updateMonth, type Update } from '../data/updates';
+
+interface Props {
+  updates: Update[];
+}
+const { updates } = Astro.props;
+---
+
+<ul class="rows">
+  {
+    updates.map((u) => (
+      <li class="row row--dated">
+        <p>{u.href ? <a class="link no-arrow" href={href(u.href)}>{u.text}</a> : u.text}</p>
+        <time class="quiet" datetime={u.date}>{updateMonth(u.date)}</time>
+      </li>
+    ))
+  }
+</ul>

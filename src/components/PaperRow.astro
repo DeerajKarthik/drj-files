@@ -1,0 +1,41 @@
+---
+import Peek from './Peek.astro';
+import { me, type Publication } from '../data/publications';
+
+interface Props {
+  paper: Publication;
+  /** Title and venue only (home page). */
+  brief?: boolean;
+}
+const { paper, brief = false } = Astro.props;
+const main = paper.links[0]?.href;
+const authors = paper.authors.map((name) => ({ plain: name.replace('*', ''), mark: name.endsWith('*') ? '*' : '' }));
+const venue = paper.status === 'Published' || paper.status === 'Preprint' ? paper.venue : `${paper.venue}, ${paper.status.toLowerCase()}`;
+---
+
+<li class="row" id={brief ? undefined : paper.id}>
+  <p class="row-title">{main ? <a class="no-arrow" href={main}>{paper.title}</a> : paper.title}</p>
+  {
+    !brief && (
+      <p class="quiet">
+        {authors.map((a, i) => (
+          <>{a.plain === me ? <b>{a.plain}</b> : a.plain}{a.mark}{i < authors.length - 1 ? ', ' : ''}</>
+        ))}
+      </p>
+    )
+  }
+  <p class="quiet">{venue}</p>
+  {
+    !brief && (
+      <>
+        <p class="row-text">{paper.short}</p>
+        <p class="row-text row-long">{paper.long}</p>
+        <p class="row-links">
+          {paper.links.slice(1).map((l) => <a class="link no-arrow" href={l.href}>{l.label}</a>)}
+          <button class="link js-only" type="button" data-copy-bib={paper.bibtex}>BibTeX</button>
+        </p>
+      </>
+    )
+  }
+  <Peek motif={paper.motif} />
+</li>

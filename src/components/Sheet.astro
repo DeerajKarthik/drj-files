@@ -1,7 +1,8 @@
 ---
-// The framed parchment sheet. All page chrome lives inside it.
+// The parchment sheet, with a slow drift of window light across it. Everything lives inside.
 ---
 
 <div class="sheet" id="sheet">
+  <div class="light" aria-hidden="true"></div>
   <slot />
 </div>

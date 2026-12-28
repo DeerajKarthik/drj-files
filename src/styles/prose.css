@@ -26,12 +26,8 @@
 
 .prose h2 {
   margin-block-start: 2.6em;
-  padding-block-start: 0.9em;
-  border-block-start: var(--bw) solid var(--rule);
-  font-size: 1.3125rem;
+  font-size: 1.1875rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .prose h2 + * {
@@ -337,25 +333,14 @@
 }
 
 @media (width >= 1240px) {
-  .post-grid .margin-note {
+  .margin-note {
     float: right;
     clear: right;
-    inline-size: calc(2 * var(--col) + var(--gap));
+    inline-size: 13rem;
     margin-block: 0.25em 1em;
-    margin-inline: 1.5rem calc(-1 * (2 * var(--col) + 2 * var(--gap)));
+    margin-inline: 1.5rem -15.5rem;
     border-inline-start-width: 2px;
   }
-}
-
-/* ---------- Drop cap (opt-in: essays set data-dropcap) ---------- */
-
-.prose[data-dropcap] > p:first-of-type::first-letter {
-  float: inline-start;
-  margin: 0.08em 0.12em 0 0;
-  font-family: var(--font-mono);
-  font-size: 3.6em;
-  font-weight: 700;
-  line-height: 0.82;
 }
 
 /* ---------- Verse ---------- */

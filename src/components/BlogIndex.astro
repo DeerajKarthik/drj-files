@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from './PageHeading.astro';
+import PostList from './PostList.astro';
+import { config, sections, sectionKeys, type SectionKey } from '../config';
+import { getPosts, postsInSection } from '../utils/posts';
+import { href } from '../utils/paths';
+
+interface Props {
+  section?: SectionKey;
+}
+const { section } = Astro.props;
+const all = await getPosts();
+const posts = section ? postsInSection(all, section) : all;
+const tabs = [
+  { label: 'Everything', href: '/writing', on: !section },
+  ...sectionKeys.map((k) => ({ label: sections[k].label, href: sections[k].href, on: k === section })),
+];
+---
+
+<BaseLayout title={section ? sections[section].label : 'Blog'} description={section ? sections[section].blurb : config.blogDescription} image="/og/blog.png">
+  <PageHeading title={config.blogName}>
+    <nav class="tabs" aria-label="Sections">
+      {tabs.map((t) => <a class="link" href={href(t.href)} aria-current={t.on ? 'page' : undefined}>{t.label}</a>)}
+    </nav>
+  </PageHeading>
+  <PostList posts={posts} />
+</BaseLayout>

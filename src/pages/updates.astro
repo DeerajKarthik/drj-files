@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import UpdateList from '../components/UpdateList.astro';
+import { updates } from '../data/updates';
+---
+
+<BaseLayout title="Updates" description="What S K Deeraj has been up to: papers, talks and work." image="/og/updates.png">
+  <PageHeading title="Lately" />
+  <UpdateList updates={updates} />
+</BaseLayout>

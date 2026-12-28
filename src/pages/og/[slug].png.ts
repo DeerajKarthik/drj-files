@@ -5,9 +5,16 @@ import { formatDate, getPosts, sectionTag } from '../../utils/posts';
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getPosts();
-  const fallback: OgInput = { title: config.siteName, description: config.tagline, tag: 'NOTEBOOK' };
+  const fallback: OgInput = { title: config.siteName, description: config.tagline, tag: 'AI RESEARCH' };
+  const pages: Record<string, OgInput> = {
+    publications: { title: 'Publications', description: 'Papers on forgetting, breaking and translating.', tag: 'S K DEERAJ' },
+    cv: { title: 'Curriculum vitae', description: 'Research, experience, publications and projects.', tag: 'S K DEERAJ' },
+    updates: { title: 'Updates', description: 'Papers, talks and changes of address.', tag: 'S K DEERAJ' },
+    blog: { title: config.blogName, description: 'Research notes and creative writing.', tag: 'BLOG' },
+  };
   return [
     { params: { slug: 'default' }, props: { card: fallback } },
+    ...Object.entries(pages).map(([slug, card]) => ({ params: { slug }, props: { card } })),
     ...posts.map((post) => ({
       params: { slug: post.id },
       props: {

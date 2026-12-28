@@ -1,5 +1,5 @@
-/** Delegated copy buttons: code blocks ([data-copy-code]) and the share row ([data-copy-url]). */
-async function copyText(text: string): Promise<boolean> {
+/** Delegated copy buttons: code blocks ([data-copy-code]) and BibTeX ([data-copy-bib]). */
+export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
     return true;
@@ -19,18 +19,18 @@ async function copyText(text: string): Promise<boolean> {
 
 document.addEventListener('click', async (event) => {
   if (!(event.target instanceof Element)) return;
-  const button = event.target.closest<HTMLButtonElement>('[data-copy-code], [data-copy-url]');
+  const button = event.target.closest<HTMLButtonElement>('[data-copy-code], [data-copy-bib]');
   if (!button) return;
 
   let text = '';
   if (button.hasAttribute('data-copy-code')) {
     text = button.closest('[data-codeblock]')?.querySelector('pre')?.textContent ?? '';
   } else {
-    text = new URL(location.pathname, location.href).href;
+    text = button.dataset.copyBib ?? '';
   }
   const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]') ?? button.querySelector<HTMLElement>('[data-copy-status]');
   const ok = await copyText(text.replace(/\n$/, ''));
-  const label = button.querySelector<HTMLElement>('[data-copy-label]');
+  const label = button.querySelector<HTMLElement>('[data-copy-label]') ?? (button.hasAttribute('data-copy-bib') ? button : null);
   const original = label?.dataset.original ?? label?.textContent ?? '';
   if (label) {
     label.dataset.original = original;

@@ -16,6 +16,9 @@ export const motifs = [
   'sphere',
   'hourglass',
   'scissors',
+  'clusters',
+  'scales',
+  'pylon',
 ] as const;
 export type Motif = (typeof motifs)[number];
 
@@ -371,6 +374,95 @@ function scissors(): Drawing {
   return { ink, annot };
 }
 
+/* ---------- 11. Clusters: three centres, one point being forgotten ---------- */
+function clusters(id: string): Drawing {
+  const centres: [number, number][] = [[66, 72], [140, 78], [98, 146]];
+  const offsets: [number, number][] = [[-18, -12], [2, -22], [18, -8], [-22, 8], [10, 16], [-8, 20], [22, 10], [-4, -10]];
+  let dots = '';
+  let spokes = '';
+  centres.forEach(([cx, cy], c) => {
+    offsets.forEach(([dx, dy], i) => {
+      if (c === 1 && i === 2) return;
+      const turn = c * 0.9;
+      const x = cx + dx * Math.cos(turn) - dy * Math.sin(turn);
+      const y = cy + dx * Math.sin(turn) + dy * Math.cos(turn);
+      const len = Math.hypot(x - cx, y - cy);
+      dots += `<circle class="fill" cx="${r(x)}" cy="${r(y)}" r="2.6"/>`;
+      spokes += seg(cx + ((x - cx) / len) * 8, cy + ((y - cy) / len) * 8, x - ((x - cx) / len) * 4, y - ((y - cy) / len) * 4);
+    });
+  });
+  const cores = centres
+    .map(([x, y]) => `<circle class="fill alt" cx="${x}" cy="${y}" r="6.5"/><path d="${seg(x - 3, y, x + 3, y)}${seg(x, y - 3, x, y + 3)}"/>`)
+    .join('');
+  const edge = `M103 104L104 8M103 104L188 138M103 104L16 128`;
+  const ink =
+    `<clipPath id="${id}"><circle cx="100" cy="100" r="88"/></clipPath>` +
+    `<circle class="heavy" cx="100" cy="100" r="88"/><circle class="hatch" cx="100" cy="100" r="92"/>` +
+    `<path d="${edge}" clip-path="url(#${id})" stroke-dasharray="6 3"/><path class="hatch" d="${spokes}"/>${dots}${cores}` +
+    `<circle cx="157" cy="104" r="4.5" stroke-dasharray="2 2"/>`;
+  const annot =
+    `<circle class="strong" cx="157" cy="104" r="9"/><path class="strong" d="${seg(151, 98, 163, 110)}"/>` +
+    `<path class="dash" d="${seg(66, 72, 140, 78)}${seg(140, 78, 98, 146)}${seg(98, 146, 66, 72)}"/>` +
+    `<path class="dim" d="${seg(140, 78, 133, 71)}${tick(133, 71, 0.7, 0.7)}"/>` +
+    `<path class="dim" d="${seg(159, 113, 162, 147)}"/>` +
+    text(40, 106, 'c₁', 'middle') + text(166, 66, 'c₂′') + text(70, 160, 'c₃', 'end') +
+    text(166, 156, 'forget x₇', 'end') + text(74, 30, 'max φ', 'middle');
+  return { ink, annot };
+}
+
+/* ---------- 12. Scales weighing two scripts ---------- */
+function scales(): Drawing {
+  const pan = (cx: number, y: number): string =>
+    `<path class="thin" d="${seg(cx, y - 52, cx - 24, y)}${seg(cx, y - 52, cx + 24, y)}"/>` +
+    `<path class="fill" d="M${pt(cx - 30, y)}H${cx + 30}C${pt(cx + 26, y + 16)} ${pt(cx - 26, y + 16)} ${pt(cx - 30, y)}Z"/>` +
+    `<path class="hatch" d="${seg(cx - 24, y + 4, cx + 24, y + 4)}${seg(cx - 18, y + 8, cx + 18, y + 8)}"/>`;
+  const glyph = (x: number, y: number, s: string): string =>
+    `<text x="${x}" y="${y}" text-anchor="middle" style="fill:currentColor;stroke:none;font:700 21px var(--font-mono)">${s}</text>`;
+  const ink =
+    `<path class="fill" d="M96 40H104V160H96Z"/><path class="hatch" d="${seg(98.7, 44, 98.7, 158)}${seg(101.3, 44, 101.3, 158)}"/>` +
+    `<path class="fill" d="M84 160H116L124 172H76Z"/><path class="fill alt" d="M66 172H134V180H66Z"/>` +
+    `<path class="heavy" d="M46 62Q74 46 100 50Q126 54 154 50"/>` +
+    `<circle class="fill" cx="100" cy="50" r="7"/><circle cx="100" cy="50" r="2.4"/><path class="fill" d="M97 40L100 26L103 40Z"/>` +
+    `<circle class="fill" cx="46" cy="62" r="3"/><circle class="fill" cx="154" cy="50" r="3"/>` +
+    pan(46, 114) + pan(154, 102) + glyph(46, 110, 'A') + glyph(154, 98, 'अ');
+  const annot =
+    `<path class="dash" d="${seg(100, 12, 100, 192)}${seg(16, 114, 184, 114)}${seg(16, 102, 184, 102)}"/>` +
+    `<path class="dim" d="${seg(188, 102, 188, 114)}${tick(188, 102, 1, 0)}${tick(188, 114, 1, 0)}${seg(46, 192, 154, 192)}${tick(46, 192, 0, 1)}${tick(154, 192, 0, 1)}"/>` +
+    text(46, 140, 'eng', 'middle') + text(154, 128, 'hin', 'middle') + text(186, 126, 'Δ', 'middle') +
+    text(108, 24, 'fulcrum') + text(100, 200, 'parallel text', 'middle');
+  return { ink, annot };
+}
+
+/* ---------- 13. Transmission pylon with a missing spectrum ---------- */
+function pylon(): Drawing {
+  const L = (y: number): number => 100 - (4 + ((y - 24) / 150) * 32);
+  const R = (y: number): number => 200 - L(y);
+  const levels = [24, 48, 72, 98, 128, 174];
+  let brace = '';
+  for (let i = 1; i < levels.length; i++) {
+    const a = levels[i - 1] as number;
+    const b = levels[i] as number;
+    brace += seg(L(a), a, R(b), b) + seg(R(a), a, L(b), b) + seg(L(b), b, R(b), b);
+  }
+  const arm = (y: number, w: number): string =>
+    `<path class="fill" d="M${pt(100 - w, y)}L${pt(L(y - 9), y - 9)}H${r(R(y - 9))}L${pt(100 + w, y)}Z"/>` +
+    [-1, 1].map((d) => `<path d="${seg(100 + d * w, y, 100 + d * w, y + 9)}"/><circle class="fill" cx="${100 + d * w}" cy="${y + 11}" r="2"/>`).join('');
+  const wire = (y: number, w: number): string =>
+    `<path class="thin" d="M${100 - w} ${y + 13}Q${60 - w / 2} ${y + 26} 6 ${y + 14}M${100 + w} ${y + 13}Q${140 + w / 2} ${y + 26} 194 ${y + 14}"/>`;
+  const ink =
+    wire(50, 40) + wire(76, 52) + wire(102, 40) +
+    `<path class="heavy" d="${seg(L(24), 24, L(174), 174)}${seg(R(24), 24, R(174), 174)}${seg(L(24), 24, R(24), 24)}"/><path d="${brace}"/>` +
+    arm(50, 40) + arm(76, 52) + arm(102, 40) +
+    `<path class="heavy" d="${seg(40, 180, 160, 180)}"/><path class="hatch" d="${Array.from({ length: 15 }, (_, k) => seg(44 + k * 8, 180, 39 + k * 8, 187)).join('')}"/>`;
+  const bars = [22, 30, 17, 12, 4, 3, 2];
+  const annot =
+    `<path class="strong" d="${bars.map((h, k) => seg(12 + k * 7, 172, 12 + k * 7, 172 - h)).join('')}"/>` +
+    `<path class="dash" d="M12 146Q34 138 58 150"/><path class="dash" d="${seg(100, 8, 100, 196)}"/>` +
+    text(8, 184, 'f →') + text(12, 134, 'real') + text(48, 163, 'fake', 'middle') +
+    `<path class="dim" d="${seg(176, 24, 176, 180)}${tick(176, 24, 1, 0)}${tick(176, 180, 1, 0)}"/>` + text(108, 16, '50 Hz');
+  return { ink, annot };
+}
+
 export function drawMotif(motif: Motif, id: string): Drawing {
   switch (motif) {
     case 'cubes': return cubes();
@@ -383,6 +475,9 @@ export function drawMotif(motif: Motif, id: string): Drawing {
     case 'sphere': return sphere();
     case 'hourglass': return hourglass();
     case 'scissors': return scissors();
+    case 'clusters': return clusters(id);
+    case 'scales': return scales();
+    case 'pylon': return pylon();
   }
 }
 

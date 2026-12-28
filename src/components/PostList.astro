@@ -1,40 +1,21 @@
 ---
-import { sections } from '../config';
-import { formatDate, groupByYear, isoDate, postHref, postMinutes, sectionTag, type Post } from '../utils/posts';
-import TagChip from './TagChip.astro';
+import Peek from './Peek.astro';
+import { formatMonth, isoDate, postHref, type Post } from '../utils/posts';
 
 interface Props {
   posts: Post[];
-  /** Mark rows so the section filter script can hide them. */
-  filterable?: boolean;
-  emptyMessage?: string;
 }
-const { posts, filterable = false, emptyMessage = 'Nothing filed here yet.' } = Astro.props;
-const groups = groupByYear(posts);
+const { posts } = Astro.props;
 ---
 
-<div class="post-list" data-filter-root={filterable ? '' : undefined}>
+<ul class="rows">
   {
-    groups.map(({ year, posts: list }) => (
-      <section class="year-group" data-year-group aria-label={`Posts from ${year}`}>
-        <h2 class="year label trim">{year}</h2>
-        <ul class="rows">
-          {list.map((post) => (
-            <li class="row" data-section={post.data.section}>
-              <time class="row-date tag" datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
-              <a class="row-title" href={postHref(post)}>{post.data.title}</a>
-              <span class="row-section tag" aria-label={`Section: ${sections[post.data.section].label}`}>{sectionTag(post)}</span>
-              <span class="row-tags">
-                {post.data.tags.map((tag) => <TagChip tag={tag} />)}
-              </span>
-              <span class="row-time tag">{postMinutes(post)} MIN</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+    posts.map((post) => (
+      <li class="row row--dated" data-post={post.id}>
+        <p class="row-title"><a href={postHref(post)}>{post.data.title}</a></p>
+        <time class="quiet" datetime={isoDate(post.data.pubDate)}>{formatMonth(post.data.pubDate)}</time>
+        <Peek motif={post.data.motif} section={post.data.section} seed={post.id} />
+      </li>
     ))
   }
-  <p class="empty" data-filter-empty hidden={posts.length > 0 ? true : undefined}>{emptyMessage}</p>
-</div>
-
-{filterable && <script>import '../scripts/filter';</script>}
+</ul>

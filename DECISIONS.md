@@ -14,6 +14,17 @@ Where the brief was silent, contradictory, or unachievable, this is what was cho
 - **Hover swap** renders the ink drawing once and fades an annotated overlay group; posts with `cover`/`coverHover` use two stacked images.
 - **Section filter** on `/writing` is links to the section pages (works without JS), upgraded to in-page filtering with `#section` hashes.
 - **Mobile menu** is a `button` enhanced by JS; without JS the links are always shown.
-- **Contact:** real email, GitHub and LinkedIn are set in `src/config.ts`. About bio and portrait remain placeholders. Sample posts are original sample text.
+- **Contact:** real email, GitHub and LinkedIn are set in `src/config.ts`. Sample posts are original sample text.
 - **Lighthouse (mobile, local preview):** home 100/100/100/100; post 98/100/100/100 (performance/accessibility/best practices/SEO).
 - **Sections:** only `research` and `creative`. Essays are creative writing here, so the `essays` section was removed.
+
+## Personal site (December 2026)
+
+This section replaces anything above that it contradicts.
+
+- **One quiet column.** The boxed cells, ribbon, card grid, filters, breadcrumbs and contents rail are gone. Space separates things.
+- **What is left for mood:** the paper, a slow drift of window light (`.light` in base.css, moonlight at night), and line drawings that appear in the margin when a row is hovered on a wide screen. All of it stops under `prefers-reduced-motion`.
+- **The blog did not move.** `/writing`, `/writing/[slug]`, `/research`, `/creative`, `/tags` and `/rss.xml` all still work. `/about`, `/blog`, `/papers` and `/news` redirect.
+- **One source per fact:** papers feed the home page, `/publications` and the CV; updates feed the home page and `/updates`.
+- **Papers under double-blind review** are mentioned without titles or venues, because this repository is public.
+- **CV PDF** is printed from `/cv` by `scripts/cv-pdf.mjs` and committed, so the deploy needs no browser.
