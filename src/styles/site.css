@@ -238,6 +238,80 @@ main section > h2 a:hover::after {
   margin-block-start: 2.75rem;
 }
 
+/* CV bullets. */
+.rows--cv {
+  gap: 2.25rem;
+}
+
+.rows--tight {
+  gap: 0.9rem;
+}
+
+.cv-block > .row-text {
+  margin-block-start: 1.1rem;
+}
+
+/* On phones a long institute name gets the full width, with the date under the role. */
+@media (width < 600px) {
+  .rows--cv > .row--dated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rows--cv > .row--dated > .quiet:not(.row-note) {
+    order: 1;
+  }
+
+  .rows--cv > .row--dated > .points {
+    order: 2;
+  }
+}
+
+.points {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.6rem;
+  margin-block-start: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.points li {
+  position: relative;
+  padding-inline-start: 1.1rem;
+}
+
+.points li:not(:only-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.65em;
+  inline-size: 4px;
+  block-size: 4px;
+  background: var(--ink-faint);
+}
+
+.points li:only-child {
+  padding-inline-start: 0;
+}
+
+.points b,
+.row-text b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: 2.75rem;
+}
+
+.contact-rows a {
+  overflow-wrap: anywhere;
+}
+
 /* Finished posts fade a little, like a visited link. */
 .row[data-read] .row-title a {
   color: var(--ink-faint);
@@ -485,7 +559,7 @@ main section > h2 a:hover::after {
   }
 }
 
-/* ---------- Print (also the source of the CV PDF: npm run cv) ---------- */
+/* ---------- Print ---------- */
 
 @media print {
   @page {

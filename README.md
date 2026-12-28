@@ -8,10 +8,9 @@ The personal site of S K Deeraj: a front page, publications, CV, updates and a b
 |---|---|
 | Add an update (home, /updates) | [src/data/updates.ts](src/data/updates.ts), one entry at the top |
 | Add or change a paper (/publications, home, CV) | [src/data/publications.ts](src/data/publications.ts) |
-| Experience, projects and the rest of the CV | [src/data/cv.ts](src/data/cv.ts) |
+| The CV, page and PDF | [src/data/cv.ts](src/data/cv.ts), then `npm run cv` (needs pdflatex) and commit the PDF |
 | Intro | [src/pages/index.astro](src/pages/index.astro) |
-| Nav and social links | [src/config.ts](src/config.ts) |
-| The CV PDF | `npm run cv` after editing, then commit `public/SK-Deeraj-CV.pdf` (needs Chrome) |
+| Nav, email and social links (contact page) | [src/config.ts](src/config.ts) |
 
 ## Quiet features
 

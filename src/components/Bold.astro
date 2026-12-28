@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+}
+/** Plain text with **bold** spans. */
+const parts = Astro.props.text.split('**');
+---
+
+{parts.map((part, i) => (i % 2 ? <b>{part}</b> : part))}

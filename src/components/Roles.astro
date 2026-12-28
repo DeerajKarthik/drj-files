@@ -1,0 +1,22 @@
+---
+import Bold from './Bold.astro';
+import type { Role } from '../data/cv';
+
+interface Props {
+  roles: Role[];
+}
+const { roles } = Astro.props;
+---
+
+<ul class="rows rows--cv">
+  {
+    roles.map((r) => (
+      <li class="row row--dated">
+        <p class="row-title">{r.href ? <a class="no-arrow" href={r.href}>{r.org}</a> : r.org}</p>
+        <span class="quiet">{r.when}</span>
+        <p class="quiet row-note">{r.role}</p>
+        {r.points && <ul class="points">{r.points.map((p) => <li><Bold text={p} /></li>)}</ul>}
+      </li>
+    ))
+  }
+</ul>

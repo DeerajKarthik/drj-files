@@ -18,7 +18,7 @@ export default defineConfig({
   // Fetch a page when its link is hovered or touched, so navigation feels instant.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Old and guessable addresses.
-  redirects: { '/about': '/', '/blog': '/writing', '/papers': '/publications', '/news': '/updates' },
+  redirects: { '/about': '/', '/blog': '/writing', '/papers': '/publications', '/news': '/updates', '/hello': '/contact' },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [

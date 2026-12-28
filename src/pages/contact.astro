@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { config } from '../config';
+
+const handle = (url: string): string => url.replace(/\/$/, '').split('/').pop() ?? url;
+const at = (label: string, url: string): string => (label === 'X' ? `@${handle(url)}` : handle(url));
+---
+
+<BaseLayout title="Contact" description="How to reach S K Deeraj: email, LinkedIn, GitHub and X." image="/og/contact.png">
+  <PageHeading title="Say hello" />
+  <div class="contact">
+    <p>
+      Email is best. Papers, collaborations, a mistake you found, or a barber I should know about.
+    </p>
+    <p class="quiet">
+      Write in English, Hindi, Gujarati, Marathi, Tamil, Nepali or French. I read all of them.
+    </p>
+  </div>
+  <ul class="rows contact-rows">
+    <li class="row row--dated">
+      <p class="row-title"><a href={`mailto:${config.email}`}>{config.email}</a></p>
+      <button class="link quiet js-only" type="button" data-copy-text={config.email}>Copy</button>
+    </li>
+    {
+      config.socials.map((s) => (
+        <li class="row row--dated">
+          <p class="row-title"><a class="no-arrow" href={s.href} rel="me noopener">{at(s.label, s.href)}</a></p>
+          <span class="quiet">{s.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<script>
+  import '../scripts/copy';
+</script>

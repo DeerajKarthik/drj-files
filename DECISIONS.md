@@ -27,4 +27,4 @@ This section replaces anything above that it contradicts.
 - **The blog did not move.** `/writing`, `/writing/[slug]`, `/research`, `/creative`, `/tags` and `/rss.xml` all still work. `/about`, `/blog`, `/papers` and `/news` redirect.
 - **One source per fact:** papers feed the home page, `/publications` and the CV; updates feed the home page and `/updates`.
 - **Papers under double-blind review** are mentioned without titles or venues, because this repository is public.
-- **CV PDF** is printed from `/cv` by `scripts/cv-pdf.mjs` and committed, so the deploy needs no browser.
+- **The CV page and PDF share one source**, `src/data/cv.ts`. `scripts/cv-pdf.mjs` typesets the PDF with LaTeX in the usual résumé layout, and it is committed, so the deploy needs no LaTeX. The public version has no phone number.

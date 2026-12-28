@@ -1,11 +1,14 @@
 ---
-import { config } from '../config';
 import { href } from '../utils/paths';
 
-const links = [...config.socials, { label: 'Email', href: `mailto:${config.email}` }, { label: 'RSS', href: href('/rss.xml') }, { label: 'Small print', href: href('/small-print') }];
+const links = [
+  { label: 'Updates', href: '/updates' },
+  { label: 'RSS', href: '/rss.xml' },
+  { label: 'Small print', href: '/small-print' },
+];
 ---
 
 <footer class="site-footer">
   <p class="quiet"><span data-clock>Surat, India</span></p>
-  <p class="footer-links">{links.map((l) => <a class="link no-arrow" href={l.href} rel="me noopener">{l.label}</a>)}</p>
+  <p class="footer-links">{links.map((l) => <a class="link no-arrow" href={href(l.href)}>{l.label}</a>)}</p>
 </footer>

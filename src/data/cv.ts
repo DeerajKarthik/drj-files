@@ -1,83 +1,110 @@
-/** Everything on /cv except papers, which come from publications.ts and are slotted in third. */
-export interface CvEntry {
-  title: string;
-  when?: string;
+/**
+ * The CV. /cv and public/SK-Deeraj-CV.pdf are both made from this file, plus the papers in publications.ts.
+ * After editing, run `npm run cv` (needs pdflatex) and commit the PDF.
+ *
+ * `**bold**` works in points, interests and notes. This repository is public: no phone number, and no
+ * titles of papers under double-blind review.
+ */
+export interface Role {
+  org: string;
+  place: string;
+  role: string;
+  when: string;
   href?: string;
-  /** Quiet line under the title: where, or with whom. */
-  note?: string;
-  text?: string;
-}
-export interface CvBlock {
-  title: string;
-  entries: CvEntry[];
+  points?: string[];
 }
 
-export const cv: CvBlock[] = [
+export const education: Role[] = [
   {
-    title: 'Education',
-    entries: [
-      {
-        title: 'B.Tech, Artificial Intelligence',
-        when: '2023 – 2027',
-        note: 'Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat',
-      },
+    org: 'National Institute of Technology, Surat (SVNIT)',
+    place: 'Surat, India',
+    role: 'B.Tech in Artificial Intelligence; CGPA: 7.94/10',
+    when: 'Aug. 2023 – Apr. 2027',
+    href: 'https://www.svnit.ac.in',
+  },
+];
+
+export const interests =
+  '**Reliability of machine learning under model change**: predicting, explaining and certifying which learned behaviors and deletions survive fine-tuning, compression and unlearning, with worst-group guarantees across subpopulations. **Machine unlearning** (exact and approximate), **safety under fine-tuning and weight perturbation**, **fairness and worst-group objectives**, **learning dynamics of RL post-training**.';
+
+/** Ids from publications.ts, in CV order. */
+export const paperOrder = ['fair-kmeans', 'idsisa', 'rlver', 'goodmen', 'gan-forensics', 'nllb-de-en'];
+
+export const research: Role[] = [
+  {
+    org: 'Lexsi Labs',
+    place: 'India',
+    role: 'Research Intern, AI Safety (SafeTune)',
+    when: 'Aug. 2026 – Present',
+    href: 'https://lexsi.ai',
+    points: [
+      '**Safety under weight change**: theory and experiments on how a learned behavior degrades, language by language, when a model’s weights change, and on forecasting it in advance. Under double-blind review.',
+      '**Evaluation reliability**: built the guards the measurements rest on, with multi-direction stability checks, a per-language coherence check and two-judge validation.',
+      '**SafeTune** (Lexsi’s public safety library): audited **~75 published methods** against their papers and code; leading the multilingual audit of all **124**.',
     ],
   },
   {
-    title: 'Experience',
-    entries: [
-      {
-        title: 'Lexsi Labs',
-        when: 'Aug 2026 – now',
-        href: 'https://lexsi.ai',
-        note: 'Research intern, AI safety and multilinguality',
-        text: 'I study how the safety behaviour of language models holds up, language by language, when their weights change. On SafeTune, the lab’s public library of LLM-safety methods, I check implementations against the original papers, ship the fixes and lead the multilingual suite.',
-      },
-      {
-        title: 'IIT Madras',
-        when: 'May – Jul 2026',
-        href: 'https://wsai.iitm.ac.in',
-        note: 'Research intern, Wadhwani School of Data Science & AI, with Dr. Saurav Prakash and Prof. B. Ravindran',
-        text: 'Exact unlearning for federated, socially fair k-means: theory, proofs, code and experiments. Joint first author on the paper.',
-      },
-      {
-        title: 'L&T Technology Services',
-        when: 'Jul – Oct 2025',
-        href: 'https://www.ltts.com',
-        note: 'AI intern, multilingual LLMs',
-        text: 'Document-level German–English translation of technical text, with LoRA adaptation and long-context scaling.',
-      },
-      {
-        title: 'Pimic AI',
-        when: 'May – Jun 2025',
-        note: 'ML engineering intern',
-        text: 'Compressed LLaMA-3 8B, Mistral 7B and Flan-T5 for NVIDIA Jetson: 60% less memory, 4× faster inference.',
-      },
+    org: 'Wadhwani School of Data Science & AI (WSAI), IIT Madras',
+    place: 'Chennai, India',
+    role: 'Research Intern, w/ Dr. Saurav Prakash & Prof. B. Ravindran',
+    when: 'May 2026 – Jul. 2026',
+    href: 'https://wsai.iitm.ac.in',
+    points: [
+      '**Co-first author, end to end** (theory, proofs, architecture, code, experiments) on **exact unlearning of federated socially fair k-means**, a minimax worst-group objective.',
+      '**Method and theory**: designed **per-client, per-group sufficient statistics** that keep unaffected clients valid after a deletion, with seed replay reproducing retraining exactly. The initialization guarantee is independent of clients’ group proportions.',
+      '**System and experiments**: server-side fair-center aggregation, IID and Dirichlet non-IID splits, and convergence studies across datasets and k. Whole-client deletion is **35.8×** faster than retraining at initialization (2.4× and 1.7× with 1 and 2 refinement rounds).',
     ],
   },
   {
-    title: 'Projects',
-    entries: [
-      { title: 'TAP-Detect', when: '2026', href: 'https://github.com/k25kar/TAP-Detect', note: 'Spotting AI-written text from how a model’s surprise settles. In progress.' },
-      { title: 'PALACE', when: '2026', href: 'https://github.com/DeerajKarthik/Privacy-Aware-Lighting-and-Climate-Engine', note: 'Lighting and cooling that save energy without watching you.' },
-      { title: 'MemoryOS', when: '2026', href: 'https://github.com/DeerajKarthik/MemoryOS', note: 'Long-term memory for LLM agents.' },
-      { title: 'CrimeSys', when: '2025', href: 'https://github.com/DeerajKarthik/CrimeSys', note: 'Plain-English questions over a crime knowledge graph.' },
-    ],
+    org: 'Independent Research (sole author)',
+    place: 'Surat, India',
+    role: 'Unlearning audits and RL post-training theory',
+    when: 'Oct. 2026 – Present',
+    points: ['How well unlearning audits hold up once a model keeps being retrained, and the learning dynamics of RL post-training. Under double-blind review.'],
   },
   {
-    title: 'Also',
-    entries: [
-      { title: 'Chief Designer and Senior Editor, Renesa', when: '2023 – now', href: 'https://www.renesasvnit.com', note: 'SVNIT’s media and publication house. A team of 30+.' },
-      { title: 'Google DeepMind APAC Research Symposium', when: '2026', note: 'Selected, and presented my work.' },
-      { title: 'First runner-up, Volkswagen i.Mobilothon', when: '2025', note: 'Out of 55,000+ teams.' },
-      { title: 'Reviewer', when: '2026', note: 'IEEE TAI, WWW 2027, and Interp4Science at NeurIPS.' },
+    org: 'SVNIT Surat, Undergraduate Research',
+    place: 'Surat, India',
+    role: 'w/ Dr. Tanmoy Hazra, Dr. Anupam Shukla, Dr. Pruthwik Mishra',
+    when: '2024 – 2026',
+    points: [
+      '**IDSISA** (corresponding author): cheaper exact unlearning through **influence-based sharding**, plus cross-shard **influence distillation** to recover the accuracy that isolation costs. A closure-based cascading rule keeps deletion **exact under any sequence of requests**. Selective forgetting **14–91%** better than SISA, utility retention up to **50%** better in relative terms.',
+      '**Robustness of RL-trained agents**: an adversarial-user benchmark for empathetic agents. Training improved how they respond under pressure, but not how well they track what the user feels.',
+      '**TAP-Detect** (DeBERTa-v3 with a temporal-perplexity Volatility Decay Ratio, in progress), GAN forensics for smart-grid data, and neural MT (JUST-NLP 2025; NLLB German–English).',
     ],
+  },
+];
+
+export const industry: Role[] = [
+  {
+    org: 'L&T Technology Services',
+    place: 'India',
+    role: 'AI Intern, Multilingual LLMs',
+    when: 'Jul. 2025 – Oct. 2025',
+    href: 'https://www.ltts.com',
+    points: ['Domain-adapted multilingual LLMs with **LoRA/QLoRA** for technical documents, with back-translation validation for cross-lingual consistency.'],
   },
   {
-    title: 'Tools and languages',
-    entries: [
-      { title: 'Python, C++, CUDA, PyTorch, Hugging Face, vLLM, SLURM, Docker' },
-      { title: 'English, Hindi, Gujarati, Marathi, Tamil, Nepali, French' },
-    ],
+    org: 'Pimic AI',
+    place: 'India',
+    role: 'ML Engineering Intern',
+    when: 'May 2025 – Jun. 2025',
+    points: ['Compressed LLaMA-3 8B, Mistral 7B and Flan-T5 for NVIDIA Jetson (LoRA **60%** less memory, INT8 **4×** faster) and **measured behavioral drift per compression level**.'],
   },
+];
+
+export const honors: { title: string; note: string }[] = [
+  { title: 'Google DeepMind APAC Research Symposium 2026', note: 'Selected presenter' },
+  { title: 'Reviewer', note: 'IEEE Transactions on Artificial Intelligence; WWW 2027; NeurIPS Interp4Science Workshop' },
+  { title: 'WSAI IIT Madras Annual Research Showcase 2026', note: 'Selected lightning-talk presenter' },
+  { title: 'JUST-NLP 2025 Legal MT Shared Task (IJCNLP-AACL)', note: '3rd place' },
+  { title: 'Volkswagen iMobilothon ’25', note: 'First Runner-Up of **55,000+** teams' },
+  { title: 'Renesa, SVNIT’s media house', note: 'Chief Designer & Senior Editor (2023–present); lead 30+ members' },
+];
+
+export const skills: { label: string; items: string }[] = [
+  { label: 'Theory & Statistics', items: 'latent-variable models, asymptotic and minimax analysis, proofs, survival analysis, bootstrap' },
+  { label: 'ML Research', items: 'exact / approximate unlearning, federated learning, worst-group fairness, fine-tuning safety, GRPO / RLVR, interpretability' },
+  { label: 'Tools', items: 'Python, C/C++, CUDA, PyTorch, Hugging Face, PEFT, vLLM, DeepSpeed, Opacus, SLURM, W&B' },
+  { label: 'Natural Languages', items: 'English, Hindi, Gujarati, Tamil, Marathi, Nepali, French' },
 ];

@@ -11,7 +11,7 @@
     "build": "node scripts/copy-katex.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "cv": "npm run build && node scripts/cv-pdf.mjs"
+    "cv": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "4.3.14",

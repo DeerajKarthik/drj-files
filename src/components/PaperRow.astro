@@ -6,8 +6,10 @@ interface Props {
   paper: Publication;
   /** Title and venue only (home page). */
   brief?: boolean;
+  /** Show authors even when brief (CV). */
+  authors?: boolean;
 }
-const { paper, brief = false } = Astro.props;
+const { paper, brief = false, authors: withAuthors = !brief } = Astro.props;
 const main = paper.links[0]?.href;
 const authors = paper.authors.map((name) => ({ plain: name.replace('*', ''), mark: name.endsWith('*') ? '*' : '' }));
 const venue = paper.status === 'Published' || paper.status === 'Preprint' ? paper.venue : `${paper.venue}, ${paper.status.toLowerCase()}`;
@@ -16,7 +18,7 @@ const venue = paper.status === 'Published' || paper.status === 'Preprint' ? pape
 <li class="row" id={brief ? undefined : paper.id}>
   <p class="row-title">{main ? <a class="no-arrow" href={main}>{paper.title}</a> : paper.title}</p>
   {
-    !brief && (
+    withAuthors && (
       <p class="quiet">
         {authors.map((a, i) => (
           <>{a.plain === me ? <b>{a.plain}</b> : a.plain}{a.mark}{i < authors.length - 1 ? ', ' : ''}</>

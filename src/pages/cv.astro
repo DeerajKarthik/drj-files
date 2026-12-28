@@ -1,48 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Bold from '../components/Bold.astro';
+import PaperRow from '../components/PaperRow.astro';
+import Roles from '../components/Roles.astro';
 import { config } from '../config';
+import { education, honors, industry, interests, paperOrder, research, skills } from '../data/cv';
 import { publications } from '../data/publications';
-import { cv, type CvBlock } from '../data/cv';
 import { href } from '../utils/paths';
 
-const papers: CvBlock = {
-  title: 'Papers',
-  entries: publications.map((p) => ({
-    when: String(p.year),
-    title: p.title,
-    ...(p.links[0] && { href: p.links[0].href }),
-    note: p.status === 'Published' || p.status === 'Preprint' ? p.venue : `${p.venue}, ${p.status.toLowerCase()}`,
-  })),
-};
-const blocks = [...cv.slice(0, 2), papers, ...cv.slice(2)];
+const papers = paperOrder.flatMap((id) => publications.filter((p) => p.id === id));
 ---
 
-<BaseLayout title="CV" description="Curriculum vitae of S K Deeraj: research, experience, papers and projects." image="/og/cv.png">
+<BaseLayout title="CV" description="Curriculum vitae of S K Deeraj: research interests, publications, research and industry experience." image="/og/cv.png">
   <header class="page-heading">
     <h1>{config.siteName}</h1>
     <p class="quiet cv-contact">
-      <a class="link no-arrow" href={`mailto:${config.email}`}>{config.email}</a>
-      <a class="link no-arrow print-only" href="https://deeraj.me">deeraj.me</a>
-      <a class="link no-arrow print-only" href="https://github.com/DeerajKarthik">github.com/DeerajKarthik</a>
-      <a class="link no-arrow screen-only" href={href('/SK-Deeraj-CV.pdf')} data-astro-prefetch="false" data-astro-reload>PDF</a>
+      <a class="link no-arrow" href={href('/SK-Deeraj-CV.pdf')} data-astro-prefetch="false" data-astro-reload>Download PDF</a>
+      <a class="link no-arrow" href={href('/contact')}>Contact</a>
     </p>
   </header>
 
-  {
-    blocks.map((b) => (
-      <section class="cv-block">
-        <h2>{b.title}</h2>
-        <ul class="rows">
-          {b.entries.map((e) => (
-            <li class="row row--dated">
-              <p class="row-title">{e.href ? <a class="no-arrow" href={e.href}>{e.title}</a> : e.title}</p>
-              {e.when && <span class="quiet">{e.when}</span>}
-              {e.note && <p class="quiet row-note">{e.note}</p>}
-              {e.text && <p class="row-text">{e.text}</p>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <section class="cv-block"><h2>Education</h2><Roles roles={education} /></section>
+  <section class="cv-block"><h2>Research interests</h2><p class="row-text"><Bold text={interests} /></p></section>
+  <section class="cv-block">
+    <h2>Publications</h2>
+    <ul class="rows">{papers.map((paper) => <PaperRow paper={paper} brief authors />)}</ul>
+    <p class="quiet row-text">* Equal contribution, co-first author.</p>
+  </section>
+  <section class="cv-block"><h2>Research experience</h2><Roles roles={research} /></section>
+  <section class="cv-block"><h2>Industry experience</h2><Roles roles={industry} /></section>
+  <section class="cv-block">
+    <h2>Honors, service and leadership</h2>
+    <ul class="rows rows--tight">
+      {honors.map((h) => <li class="row"><p class="row-title">{h.title}</p><p class="quiet"><Bold text={h.note} /></p></li>)}
+    </ul>
+  </section>
+  <section class="cv-block">
+    <h2>Skills</h2>
+    <ul class="rows rows--tight">
+      {skills.map((s) => <li class="row"><p class="row-title">{s.label}</p><p class="quiet">{s.items}</p></li>)}
+    </ul>
+  </section>
 </BaseLayout>

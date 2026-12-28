@@ -25,7 +25,7 @@ export const config = {
     { label: 'Papers', href: '/publications' },
     { label: 'CV', href: '/cv' },
     { label: 'Blog', href: '/writing' },
-    { label: 'Updates', href: '/updates' },
+    { label: 'Contact', href: '/contact' },
   ] satisfies Link[],
   /** Paths that belong to a nav item without living under it (blog sections and tags). */
   navAliases: { '/research': '/writing', '/creative': '/writing', '/tags': '/writing' } as Record<string, string>,
